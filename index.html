@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMIT Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header>
+        <section class="header-section">
+            <h1 class="header-name">SMIT</h1>
+            <ul class="links">
+                <li><a>Home</a></li>
+                <li><a>About</a></li>
+                <li><a>Courses <i class="fa-solid fa-chevron-down"></i></a></li>
+                <li><a>Campuses</a></li>
+                <li><a>Check Result</a></li>
+                <li></li>
+            </ul><button class="enroll">Enroll Now <i class="fa-solid fa-arrow-right"></i></button>
+        </section>
+    </header>
+    <section class="block">
+        <div class="createAcc">
+            <h3><i class="fa-solid fa-graduation-cap"></i> <i class="fa-solid fa-angle-right"></i> Enroll Now</h3>
+            <h1>Registration Form</h1>
+            <h2>Start your journey towards excellence. Fill out the form to apply for our courses</h2>
+        </div>
+        <div class="login" style="display: none;">
+            <h3><i class="fa-solid fa-graduation-cap"></i> <i class="fa-solid fa-angle-right"></i> Welcome Back</h3>
+            <h1>Login Portal</h1>
+            <h2>Access your account and continue your learning journey with us</h2>
+        </div>
+    </section>
+    <section class="bodyblock">
+        <div class="btns">
+            <li><button class="register" type="button"><i class="fa-solid fa-clipboard-list"></i> Registration Form</button></li>
+            <li><button class="log" type="button"><i class="fa-solid fa-user"></i> Log in </button></li>
+        </div>
+        <div class="info">
+            <h2 class="subhead"><i class="fa-regular fa-user"></i> Personal Information</h2>
+            <form class="form">
+                <table>
+                    <tr>
+                        <td><Label>Full Name <span class="star">*</span></Label><br><input type="text"
+                                placeholder="Enter your Full Name" required></td>
+                        <td><label>Father Name <span class="star">*</span></label><br><input type="text"
+                                placeholder="Enter Father's Name" required></td>
+                    </tr>
+                    <tr>
+                        <td><label>Date of Birth <span class="star">*</span></label><br><input type="date" required>
+                        </td>
+                        <td><label>Email <span class="star">*</span></label><br><input type="email"
+                                placeholder="your.email@example.com" required></td>
+                    </tr>
+                    <tr>
+                        <td><label>Phone <span class="star">*</span></label><br><input type="number"
+                                placeholder="+923XXXXXXXXX or 03XXXXXXXXX" required></td>
+                        <td><label>Father Phone <span class="star">*</span></label><br><input type="number"
+                                placeholder="+923XXXXXXXXX or 03XXXXXXXXX" required></td>
+                    </tr>
+                    <tr>
+                        <td><label>CNIC <span class="star">*</span></label><br><input type="number"
+                                placeholder="1234567890123(13 digits)" required></td>
+                        <td><label>Father CNIC <span class="star">*</span></label><br><input type="number"
+                                placeholder="1234567890123(13 digits)" required></td>
+                    </tr>
+                    <tr>
+                        <td><label>Address <span class="star">*</span></label><br><textarea name="Address"
+                                placeholder="Enter your complete address(minimum 10 charaters)" required></textarea>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+                <button class="submit"><i class="fa-regular fa-file-lines"></i> Submit Registration</button>
+        </div>
+        <div class="logpage" style="display: none;">
+            <h2 class="subhead"><i class="fa-regular fa-user"></i> Login to Your Account</h2>
+            <form class="form">
+                <table>
+                    <tr>
+                        <td><Label>Email <span class="star">*</span></Label><br><input type="email"
+                                placeholder="your.email@example.com" required></td>
+                        <td><label>CNIC as Password <span class="star">*</span></label><br><input type="password"
+                                placeholder="CNIC without dash(-)" required></td>
+                    </tr>
+                    <button class="sublog"><i class="fa-regular fa-file-lines"></i> Login</button>
+                </table>
+            </form>
+        </div>
+    </section>
+    <script>
+
+        let regbtn = document.getElementsByClassName("register")[0]
+        let logbtn = document.getElementsByClassName("log")[0]
+        let regblock = document.getElementsByClassName("createAcc")[0]
+        let logblock = document.getElementsByClassName("login")[0]
+        let info = document.getElementsByClassName("info")[0]
+        let logpg = document.getElementsByClassName("logpage")[0]
+        let body = document.getElementsByClassName("bodyblock")[0]
+
+        logbtn.addEventListener("click", function () {
+            if (logbtn.textContent.includes("Log in")) {
+                logbtn.style.backgroundColor = "#0B73B7";
+                logbtn.style.color = "white";
+                regbtn.style.backgroundColor = "white";
+                regbtn.style.color = "black";
+                regblock.style.display = "none";
+                logblock.style.display = "block";
+                info.style.display = "none";
+                logpg.style.display = "block";
+                body.style.height = "600px";
+            }
+        })
+        regbtn.addEventListener("click", function (e) {
+            if (regbtn.textContent.includes("Registration Form")) {
+            e.preventDefault();
+            regbtn.style.backgroundColor = "#0B73B7";
+            regbtn.style.color = "white";
+            logbtn.style.backgroundColor = "white";
+            logbtn.style.color = "black";
+            regblock.style.display = "block";
+            logblock.style.display = "none";
+            info.style.display = "block";
+            logpg.style.display = "none";
+            body.style.height = "auto";
+        }})
+
+    </script>
+</body>
+
+</html>
